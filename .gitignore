@@ -12,3 +12,9 @@ CORRECTIONS_ROLES.md
 .github/
 logos/
 DOCUMENTATION_COMPLETE.md
+
+# Packaging
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
