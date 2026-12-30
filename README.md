@@ -1,3 +1,20 @@
+# Temi v2 (en construction)
+
+Backend de gestion scolaire, réécrit dans `temi/`. L'ancienne version reste dans `app/`.
+
+```bash
+cp .env.example .env
+docker compose up -d --wait
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e '.[dev]'
+alembic upgrade head
+pytest
+```
+
+Les tests utilisent leur propre base, `temi_test`.
+
+---
+
 
 # Plateforme Temi : Système de Suivi Académique et d'Orientation par IA
 
