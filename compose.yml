@@ -1,0 +1,20 @@
+# Local development only. The passwords below must never be used on a server.
+services:
+  db:
+    image: docker.io/library/postgres:16-alpine
+    environment:
+      POSTGRES_USER: temi_owner
+      POSTGRES_PASSWORD: temi_owner
+      POSTGRES_DB: temi
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro,Z
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U temi_owner -d temi"]
+      interval: 2s
+      retries: 15
+
+volumes:
+  db_data:
